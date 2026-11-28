@@ -124,8 +124,8 @@
 - 湿筛与稳定性：ISO 11277:2009；Kemper, W.D. & Rosenau, R.C. (1986). Aggregate stability and size distribution. In: *Methods of Soil Analysis, Part 1*, 2nd ed., ASA, 425–442.
 - 团聚体与碳保护：Six, J., Elliott, E.T. & Paustian, K. (2000). Soil macroaggregate turnover and microaggregate formation. *Soil Biology and Biochemistry* 32, 2099–2103. Six, J., Conant, R.T., Paul, E.A. & Paustian, K. (2002). Stabilization mechanisms of soil organic matter. *Plant and Soil* 241, 155–176.
 - 物理分组 POC/MAOC：Cambardella, C.A. & Elliott, E.T. (1992). Particulate soil organic-matter changes across a grassland cultivation sequence. *Soil Science Society of America Journal* 56, 777–783.
-- ESM：Ellert, B.H. & Bettany, J.R. (1995). Calculation of organic matter and nutrients stored in soils under contrasting management regimes. *Canadian Journal of Soil Science* 75, 529–538. Wendt, J.W. & Hauser, S. (2013). An equivalent soil mass procedure for monitoring soil organic carbon in multiple soil layers. *European Journal of Soil Science* 64, 58–65.
-- CPI/CMI：Blair, G.J., Lefroy, R.D.B. & Lisle, L. (1995). Soil carbon fractions based on their degree of oxidation, and the development of a carbon management index for agricultural systems. *Australian Journal of Agricultural Research* 46, 1459–1466.
+- ESM: Ellert, B.H. & Bettany, J.R. (1995). Calculation of organic matter and nutrients stored in soils under contrasting management regimes. *Canadian Journal of Soil Science* 75, 529–538. Wendt, J.W. & Hauser, S. (2013). An equivalent soil mass procedure for monitoring soil organic carbon in multiple soil layers. *European Journal of Soil Science* 64, 58–65.
+- CPI/CMI: Blair, G.J., Lefroy, R.D.B. & Lisle, L. (1995). Soil carbon fractions based on their degree of oxidation, and the development of a carbon management index for agricultural systems. *Australian Journal of Agricultural Research* 46, 1459–1466.
 
 ## 8. 结果解读约定
 
