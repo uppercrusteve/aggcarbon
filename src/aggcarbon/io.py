@@ -208,9 +208,7 @@ def read_dataset(path: str | Path) -> Dataset:
         if bd is None:
             errors.append(f"row {position}: bulk_density_g_cm3 is required")
         elif not BD_MIN <= bd <= BD_MAX:
-            errors.append(
-                f"row {position}: bulk_density_g_cm3 must be within 0.5-2.0 (got {bd})"
-            )
+            errors.append(f"row {position}: bulk_density_g_cm3 must be within 0.5-2.0 (got {bd})")
         if depth is None:
             errors.append(f"row {position}: depth_cm is required")
         elif depth <= 0:
@@ -297,7 +295,9 @@ def validate_dataset(dataset: Dataset, reference: str | None = None) -> list[str
             raise ValidationError(["reference treatment is empty"])
         if reference not in dataset.treatments:
             raise ValidationError(
-                [f"reference treatment {reference!r} not found; available: {', '.join(dataset.treatments)}"]
+                [
+                    f"reference treatment {reference!r} not found; available: {', '.join(dataset.treatments)}"
+                ]
             )
         if len(dataset.treatments) < 2:
             warnings.append("only one treatment present; CPI/CMI will be defined against itself")

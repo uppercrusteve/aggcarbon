@@ -148,7 +148,9 @@ def test_class_stocks_sum_to_sample_stock() -> None:
 
 def test_esm_applies_to_class_stocks() -> None:
     plain = compute_dataset(make_dataset(), reference="CK", bootstrap=100)
-    corrected = compute_dataset(make_dataset(), reference="CK", bootstrap=100, reference_mass_mg_ha=2400.0)
+    corrected = compute_dataset(
+        make_dataset(), reference="CK", bootstrap=100, reference_mass_mg_ha=2400.0
+    )
     plain_total = sum(item.stock_mg_ha for item in plain.class_stocks)
     corrected_total = sum(item.stock_mg_ha for item in corrected.class_stocks)
     assert corrected.class_stocks[0].esm_factor != pytest.approx(1.0)

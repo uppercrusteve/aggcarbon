@@ -35,9 +35,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     template.add_argument("-o", "--output", required=True, help="输出 CSV 路径")
 
-    validate = subparsers.add_parser(
-        "validate", help="校验输入 CSV / validate an input CSV"
-    )
+    validate = subparsers.add_parser("validate", help="校验输入 CSV / validate an input CSV")
     validate.add_argument("input", help="输入 CSV 路径")
 
     compute = subparsers.add_parser(
@@ -57,12 +55,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--bootstrap", type=int, default=2000, help="bootstrap 次数（默认 2000，至少 10）"
     )
     compute.add_argument("--seed", type=int, default=42, help="随机种子（默认 42）")
-    compute.add_argument(
-        "--confidence", type=float, default=0.95, help="置信水平（默认 0.95）"
-    )
-    compute.add_argument(
-        "--data-note", default=DEFAULT_DATA_NOTE, help="写入报告的来源说明"
-    )
+    compute.add_argument("--confidence", type=float, default=0.95, help="置信水平（默认 0.95）")
+    compute.add_argument("--data-note", default=DEFAULT_DATA_NOTE, help="写入报告的来源说明")
     compute.add_argument(
         "--quiet", action="store_true", help="不打印结果表 / suppress the console table"
     )

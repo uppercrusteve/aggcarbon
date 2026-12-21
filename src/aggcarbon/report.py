@@ -119,7 +119,11 @@ def write_result_json(result: ComputeResult, path: str | Path, data_note: str) -
                         "ci_low": stat.ci_low,
                         "ci_high": stat.ci_high,
                     }
-                    for name, stat in {**item.stats, "cpi": item.stats["cpi"], "cmi": item.stats["cmi"]}.items()
+                    for name, stat in {
+                        **item.stats,
+                        "cpi": item.stats["cpi"],
+                        "cmi": item.stats["cmi"],
+                    }.items()
                 },
             }
             for item in result.summaries
@@ -176,7 +180,11 @@ def _summary_table(result: ComputeResult) -> str:
 
 
 def _stock_table(result: ComputeResult) -> str:
-    classes = [aggregate_class for aggregate_class in AGGREGATE_CLASSES if any(s.aggregate_class == aggregate_class for s in result.class_stocks)]
+    classes = [
+        aggregate_class
+        for aggregate_class in AGGREGATE_CLASSES
+        if any(s.aggregate_class == aggregate_class for s in result.class_stocks)
+    ]
     lines = [
         "| 处理 | n | " + " | ".join(f"{name} mm" for name in classes) + " |",
         "|---|---|" + "---|" * len(classes),
@@ -186,7 +194,9 @@ def _stock_table(result: ComputeResult) -> str:
         counts = len({stock.sample_id for stock in members})
         values = []
         for name in classes:
-            values.append(f"{_fmt(sum(stock.stock_mg_ha for stock in members if stock.aggregate_class == name) / counts)}")
+            values.append(
+                f"{_fmt(sum(stock.stock_mg_ha for stock in members if stock.aggregate_class == name) / counts)}"
+            )
         lines.append(f"| {item.treatment} | {counts} | " + " | ".join(values) + " |")
     return "\n".join(lines)
 

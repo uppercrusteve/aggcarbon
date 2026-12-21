@@ -83,7 +83,11 @@ def test_unknown_class_raises(tmp_path: Path) -> None:
 
 
 def test_missing_class_raises(tmp_path: Path) -> None:
-    rows = [row for row in _rows() if not (row["sample_id"] == "CK1" and row["aggregate_class_mm"] == "<0.25")]
+    rows = [
+        row
+        for row in _rows()
+        if not (row["sample_id"] == "CK1" and row["aggregate_class_mm"] == "<0.25")
+    ]
     with pytest.raises(ValidationError, match="missing aggregate class"):
         read_dataset(_write(tmp_path / "in.csv", rows))
 

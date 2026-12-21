@@ -216,9 +216,7 @@ def compute_sample(sample: Sample, reference_mass_mg_ha: float | None = None) ->
     """Compute all sample-level indices for one complete sample."""
 
     total_mass = sample.total_mass_g
-    proportions = {
-        row.aggregate_class: row.fraction_mass_g / total_mass for row in sample.rows
-    }
+    proportions = {row.aggregate_class: row.fraction_mass_g / total_mass for row in sample.rows}
     mwd = sum(proportions[name] * CLASS_DIAMETER_MM[name] for name in proportions)
     gmd = float(
         np.exp(
@@ -355,7 +353,12 @@ def compute_dataset(
     treatments = [reference] + [name for name in grouped if name != reference]
     rng = np.random.default_rng(seed)
     draws = _bootstrap_means(grouped, rng, bootstrap)
-    point = {metric: {name: _nan_mean([getattr(s, metric) for s in grouped[name]]) for name in treatments} for metric in METRICS}
+    point = {
+        metric: {
+            name: _nan_mean([getattr(s, metric) for s in grouped[name]]) for name in treatments
+        }
+        for metric in METRICS
+    }
 
     for metric in METRICS:
         for name in treatments:
@@ -380,9 +383,7 @@ def compute_dataset(
             cmi_draws[name] = np.full(bootstrap, np.nan)
         else:
             cmi_draws[name] = (
-                cpi_draws[name]
-                * (draws[name]["soc_stock"] / draws[reference]["soc_stock"])
-                * 100.0
+                cpi_draws[name] * (draws[name]["soc_stock"] / draws[reference]["soc_stock"]) * 100.0
             )
 
     summaries: list[TreatmentSummary] = []
@@ -418,10 +419,14 @@ def compute_dataset(
             cpi_low, cpi_high = _percentile_ci(cpi_draws[name], confidence)
             cmi_low, cmi_high = _percentile_ci(cmi_draws[name], confidence)
             cpi_sd = (
-                float(np.nanstd(cpi_draws[name], ddof=1)) if np.isfinite(cpi_draws[name]).any() else float("nan")
+                float(np.nanstd(cpi_draws[name], ddof=1))
+                if np.isfinite(cpi_draws[name]).any()
+                else float("nan")
             )
             cmi_sd = (
-                float(np.nanstd(cmi_draws[name], ddof=1)) if np.isfinite(cmi_draws[name]).any() else float("nan")
+                float(np.nanstd(cmi_draws[name], ddof=1))
+                if np.isfinite(cmi_draws[name]).any()
+                else float("nan")
             )
             stats["cpi"] = Stat(cpi_mean, cpi_sd, cpi_low, cpi_high)
             stats["cmi"] = Stat(cmi_mean, cmi_sd, cmi_low, cmi_high)
@@ -451,7 +456,11 @@ def compute_dataset(
                     soc_g_kg=row.soc_g_kg,
                     soil_mass_mg_ha=metrics.soil_mass_mg_ha,
                     esm_factor=factor,
-                    stock_mg_ha=metrics.soil_mass_mg_ha * proportion * row.soc_g_kg / 1000.0 * factor,
+                    stock_mg_ha=metrics.soil_mass_mg_ha
+                    * proportion
+                    * row.soc_g_kg
+                    / 1000.0
+                    * factor,
                     poc_stock_mg_ha=(
                         metrics.soil_mass_mg_ha * proportion * row.poc_g_kg / 1000.0 * factor
                         if row.poc_g_kg is not None

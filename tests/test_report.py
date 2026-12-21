@@ -172,7 +172,14 @@ def test_compute_with_esm_scales_stocks(tmp_path: Path) -> None:
 def test_compute_prints_table(tmp_path: Path) -> None:
     source = write_csv(tmp_path / "in.csv")
     completed = _run(
-        "compute", str(source), "--reference", "CK", "-o", str(tmp_path / "out"), "--bootstrap", "50"
+        "compute",
+        str(source),
+        "--reference",
+        "CK",
+        "-o",
+        str(tmp_path / "out"),
+        "--bootstrap",
+        "50",
     )
     assert completed.returncode == 0
     assert "MWD(mm)" in completed.stdout

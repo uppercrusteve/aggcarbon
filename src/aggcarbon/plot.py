@@ -87,13 +87,31 @@ def plot_aggregate_stability(result: ComputeResult, path: str | Path) -> Path:
     return target
 
 
-def _panel(axis: plt.Axes, treatments: list[str], means: list[float], lows: list[float], highs: list[float], title: str, ylabel: str, reference: str) -> None:
+def _panel(
+    axis: plt.Axes,
+    treatments: list[str],
+    means: list[float],
+    lows: list[float],
+    highs: list[float],
+    title: str,
+    ylabel: str,
+    reference: str,
+) -> None:
     x = np.arange(len(treatments))
-    colors = [REFERENCE_COLOR if name == reference else TREATMENT_COLORS[i % len(TREATMENT_COLORS)] for i, name in enumerate(treatments)]
+    colors = [
+        REFERENCE_COLOR if name == reference else TREATMENT_COLORS[i % len(TREATMENT_COLORS)]
+        for i, name in enumerate(treatments)
+    ]
     errors = np.array(
         [
-            [mean - low if np.isfinite(low) else 0.0 for mean, low in zip(means, lows, strict=True)],
-            [high - mean if np.isfinite(high) else 0.0 for mean, high in zip(means, highs, strict=True)],
+            [
+                mean - low if np.isfinite(low) else 0.0
+                for mean, low in zip(means, lows, strict=True)
+            ],
+            [
+                high - mean if np.isfinite(high) else 0.0
+                for mean, high in zip(means, highs, strict=True)
+            ],
         ]
     )
     axis.errorbar(
